@@ -8,6 +8,9 @@ pub fn print_utc(color: bool) {
 	print("UTC", OffsetDateTime::now_utc(), color);
 }
 fn print(label: &str, dt: OffsetDateTime, color: bool) {
+	let tz = UtcOffset::from_hms(dt.offset().whole_hours(), 0, 0).unwrap();
+	let dt = dt.to_offset(tz);
+
 	let tz = military_tz(dt.offset());
 	let day = dt.day();
 	let hour = dt.hour();
