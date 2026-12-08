@@ -11,16 +11,17 @@ struct Args {
 	#[arg(short, long)]
 	utc: bool,
 }
-fn main() {
+fn main() -> anyhow::Result<()> {
 	let args = Args::parse();
 	if args.utc {
-		let _ = dtg::print_utc(args.color);
+		dtg::print_utc(args.color);
 	}
 	if args.local {
-		let _ = dtg::print_local(args.color);
+		dtg::print_local(args.color)?;
 	}
 	if !args.local && !args.utc {
-		let _ = dtg::print_local(args.color);
-		let _ = dtg::print_utc(args.color);
+		dtg::print_local(args.color)?;
+		dtg::print_utc(args.color);
 	}
+	Ok(())
 }

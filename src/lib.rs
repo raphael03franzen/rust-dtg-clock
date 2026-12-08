@@ -4,8 +4,8 @@ use time::{OffsetDateTime, UtcOffset};
 pub fn print_local(color: bool) -> anyhow::Result<()> {
 	Ok(print("Local", OffsetDateTime::now_local()?, color))
 }
-pub fn print_utc(color: bool) -> anyhow::Result<()> {
-	Ok(print("UTC", OffsetDateTime::now_utc(), color))
+pub fn print_utc(color: bool) {
+	print("UTC", OffsetDateTime::now_utc(), color);
 }
 fn print(label: &str, dt: OffsetDateTime, color: bool) {
 	let tz = military_tz(dt.offset());
