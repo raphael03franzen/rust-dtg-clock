@@ -14,13 +14,13 @@ struct Args {
 fn main() {
 	let args = Args::parse();
 	if args.utc {
-		dtg::print_utc(args.color);
+		let _ = dtg::print_utc(args.color);
 	}
 	if args.local {
-		dtg::print_local(args.color);
+		let _ = dtg::print_local(args.color);
 	}
 	if !args.local && !args.utc {
-		dtg::print_local(args.color);
-		dtg::print_utc(args.color);
+		let _ = dtg::print_local(args.color);
+		let _ = dtg::print_utc(args.color);
 	}
 }
